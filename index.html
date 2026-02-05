@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friendly Loan Agreement</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 2cm;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 12pt;
+            line-height: 1.6;
+            color: #333;
+            max-width: 21cm;
+            margin: 0 auto;
+            padding: 25px;
+            background-color: #fff;
+            position: relative;
+        }
+        
+        .header {
+            text-align: center;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            border-bottom: 3px solid #4CAF50;
+        }
+        
+        .personal-title {
+            font-size: 18pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2E7D32;
+        }
+        
+        .subtitle {
+            font-size: 14pt;
+            font-weight: bold;
+            margin: 25px 0 15px;
+            color: #2E7D32;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #4CAF50;
+        }
+        
+        .friendship-note {
+            background-color: #E8F5E9;
+            border-left: 4px solid #4CAF50;
+            padding: 15px;
+            margin: 20px 0;
+            font-style: italic;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .signature-section {
+            margin-top: 60px;
+            page-break-inside: avoid;
+        }
+        
+        .signature-block {
+            width: 45%;
+            display: inline-block;
+            vertical-align: top;
+            margin-top: 40px;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #333;
+            width: 80%;
+            margin-top: 60px;
+            margin-bottom: 5px;
+        }
+        
+        .field {
+            display: inline-block;
+            min-width: 180px;
+            border-bottom: 1px dashed #666;
+            padding: 0 10px;
+            margin: 0 5px;
+        }
+        
+        .highlight-box {
+            background-color: #F1F8E9;
+            border: 2px solid #4CAF50;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+        }
+        
+        .calculation-results {
+            background-color: #E3F2FD;
+            border: 2px solid #2196F3;
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        
+        .calculation-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 5px 0;
+            border-bottom: 1px dashed #90CAF9;
+        }
+        
+        .calc-label {
+            font-weight: normal;
+        }
+        
+        .calc-value {
+            font-weight: bold;
+            color: #1565C0;
+        }
+        
+        .footer {
+            font-size: 9pt;
+            text-align: center;
+            margin-top: 40px;
+            color: #666;
+            padding-top: 10px;
+            border-top: 1px solid #ccc;
+            position: relative;
+        }
+        
+        .beacon-link {
+            position: absolute;
+            bottom: 5px;
+            right: 10px;
+            font-size: 8pt;
+            color: #666;
+            text-decoration: none;
+            opacity: 0.7;
+        }
+        
+        .beacon-link:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+        
+        .input-group {
+            margin: 15px 0;
+        }
+        
+        .input-label {
+            display: inline-block;
+            width: 200px;
+            font-weight: bold;
+        }
+        
+        .loan-input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 200px;
+            font-size: 12pt;
+        }
+        
+        .calculate-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12pt;
+            margin-top: 10px;
+        }
+        
+        .calculate-btn:hover {
+            background-color: #388E3C;
+        }
+        
+        .payment-schedule {
+            margin-top: 20px;
+            border-collapse: collapse;
+            width: 100%;
+        }
+        
+        .payment-schedule th,
+        .payment-schedule td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+        
+        .payment-schedule th {
+            background-color: #E8F5E9;
+            font-weight: bold;
+        }
+        
+        .payment-schedule tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        @media print {
+            .no-print {
+                display: none;
+            }
+            
+            body {
+                padding: 0;
+            }
+            
+            .beacon-link {
+                position: fixed;
+                bottom: 5px;
+                right: 5px;
+                font-size: 7pt;
+            }
+            
+            .loan-input, .calculate-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="personal-title">Friendly Loan Agreement</div>
+        <div style="color: #666; font-size: 14pt;">Based on Trust & Mutual Respect</div>
+        <div style="margin-top: 10px;">Date: <span class="field" id="currentDate"></span></div>
+    </div>
+    
+    <div class="friendship-note">
+        <p>This agreement represents a loan between friends/acquaintances. We enter into this arrangement with mutual trust and respect, understanding that our personal relationship is valuable and should not be jeopardized by financial matters.</p>
+    </div>
+    
+    <div class="section">
+        <p><strong>BETWEEN FRIENDS:</strong> This loan agreement is made in a spirit of friendship and mutual assistance between:</p>
+    </div>
+    
+    <div class="subtitle">I. Our Details</div>
+    
+    <div class="section">
+        <div class="input-group">
+            <span class="input-label">Lender (My Friend):</span>
+            <input type="text" class="loan-input" id="lenderName" placeholder="Your friend's name">
+        </div>
+        
+        <div class="input-group">
+            <span class="input-label">Borrower (Me):</span>
+            <input type="text" class="loan-input" id="borrowerName" placeholder="Your name">
+        </div>
+        
+        <div class="input-group">
+            <span class="input-label">Loan Purpose:</span>
+            <input type="text" class="loan-input" id="loanPurpose" placeholder="What's this for?">
+        </div>
+    </div>
+    
+    <div class="subtitle">II. Loan Terms & Calculation</div>
+    
+    <div class="highlight-box">
+        <p><strong>FRIENDLY TERMS:</strong> We agree to these terms to keep things simple and fair between us.</p>
+        
+        <div class="input-group">
+            <span class="input-label">Loan Amount (Principal):</span>
+            <input type="number" class="loan-input" id="loanAmount" placeholder="0.00" min="0" step="100">
+        </div>
+        
+        <div class="input-group">
+            <span class="input-label">Loan Term (Months):</span>
+            <input type="number" class="loan-input" id="loanMonths" placeholder="12" min="1" max="60">
+        </div>
+        
+        <div class="input-group">
+            <span class="input-label">Annual Interest Rate:</span>
+            <input type="text" class="loan-input" id="interestRate" value="5%" readonly>
+        </div>
+        
+        <div class="input-group">
+            <span class="input-label">Start Date:</span>
+            <input type="date" class="loan-input" id="startDate">
+        </div>
+        
+        <button class="calculate-btn" onclick="calculateLoan()">Calculate My Payments</button>
+    </div>
+    
+    <div class="calculation-results" id="calculationResults" style="display: none;">
+        <h3 style="margin-top: 0; color: #1565C0;">Our Payment Plan</h3>
+        
+        <div class="calculation-row">
+            <span class="calc-label">Monthly Payment:</span>
+            <span class="calc-value" id="monthlyPayment">$0.00</span>
+        </div>
+        
+        <div class="calculation-row">
+            <span class="calc-label">Total Loan Amount Paid:</span>
+            <span class="calc-value" id="totalPaid">$0.00</span>
+        </div>
+        
+        <div class="calculation-row">
+            <span class="calc-label">Total Cost of Loan (Interest):</span>
+            <span class="calc-value" id="totalCost">$0.00</span>
+        </div>
+        
+        <div class="calculation-row">
+            <span class="calc-label">Final Payment Date:</span>
+            <span class="calc-value" id="finalDate">--</span>
+        </div>
+    </div>
+    
+    <div class="section" id="paymentSchedule" style="display: none;">
+        <h4>Payment Schedule Preview (First 6 Months)</h4>
+        <table class="payment-schedule">
+            <thead>
+                <tr>
+                    <th>Payment #</th>
+                    <th>Due Date</th>
+                    <th>Payment Amount</th>
+                    <th>Remaining Balance</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleBody">
+                <!-- Will be populated by JavaScript -->
+            </tbody>
+        </table>
+        <p style="font-size: 10pt; margin-top: 10px; color: #666;">*Full schedule will be provided separately</p>
+    </div>
+    
+    <div class="subtitle">III. Our Gentleman's Agreement</div>
+    
+    <div class="section">
+        <p>1. <strong>FRIENDLY INTENT:</strong> This loan is made in good faith between friends. We both value our relationship more than money.</p>
+        
+        <p>2. <strong>FLEXIBILITY:</strong> If financial difficulties arise, the Borrower agrees to communicate openly with the Lender to discuss possible adjustments to the payment schedule.</p>
+        
+        <p>3. <strong>NO HIDDEN FEES:</strong> There are no late fees, processing fees, or hidden charges. Just the simple 5% annual interest we've agreed upon.</p>
+        
+        <p>4. <strong>PAYMENT METHOD:</strong> We'll use <span class="field" id="paymentMethodField">[Zelle/Venmo/Cash/Check]</span> for convenience.</p>
+        
+        <p>5. <strong>EARLY REPAYMENT:</strong> The Borrower may repay the loan early at any time without penalty.</p>
+    </div>
+    
+    <div class="subtitle">IV. In Case of Difficulties</div>
+    
+    <div class="section">
+        <p>We agree that if the Borrower encounters financial difficulties:</p>
+        <ul>
+            <li>The Borrower will notify the Lender <strong>before</strong> a payment is missed</li>
+            <li>We'll discuss options like temporarily reducing payments or extending the term</li>
+            <li>We'll prioritize preserving our friendship over strict adherence to terms</li>
+            <li>If necessary, we may revise this agreement in writing</li>
+        </ul>
+    </div>
+    
+    <div class="subtitle">V. Our Promises to Each Other</div>
+    
+    <div class="section">
+        <p>The Lender promises to:</p>
+        <ul>
+            <li>Respect the Borrower's privacy and dignity</li>
+            <li>Not discuss this loan with others without permission</li>
+            <li>Be understanding if difficulties arise</li>
+        </ul>
+        
+        <p>The Borrower promises to:</p>
+        <ul>
+            <li>Make payments on time as agreed</li>
+            <li>Communicate openly about any problems</li>
+            <li>Respect the Lender's generosity</li>
+            <li>Not ask for additional loans until this one is repaid</li>
+        </ul>
+    </div>
+    
+    <div class="signature-section">
+        <div class="subtitle">VI. Our Signatures</div>
+        
+        <p>We enter into this agreement as friends who trust each other. Our signatures represent our commitment to both the financial agreement and our ongoing friendship.</p>
+        
+        <div class="signature-block">
+            <p><strong>LENDER (My Friend)</strong></p>
+            <div class="signature-line" id="lenderSignatureLine"></div>
+            <p>Signature</p>
+            <div style="margin-top: 30px;"></div>
+            <div class="signature-line"></div>
+            <p>Printed Name: <span id="lenderNameDisplay">___________________</span></p>
+            <div style="margin-top: 30px;"></div>
+            <div class="signature-line"></div>
+            <p>Date</p>
+        </div>
+        
+        <div class="signature-block" style="margin-left: 9%;">
+            <p><strong>BORROWER (Me)</strong></p>
+            <div class="signature-line" id="borrowerSignatureLine"></div>
+            <p>Signature</p>
+            <div style="margin-top: 30px;"></div>
+            <div class="signature-line"></div>
+            <p>Printed Name: <span id="borrowerNameDisplay">___________________</span></p>
+            <div style="margin-top: 30px;"></div>
+            <div class="signature-line"></div>
+            <p>Date</p>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Remember:</strong> This agreement is about trust between friends. Money comes and goes, but good friendships are priceless.</p>
+        <p>Document generated with friendly intentions on: <span id="genDate"></span></p>
+        
+        <!-- Beacon link added here -->
+        <a href="https://beacons.ai/ketohealthy" class="beacon-link" target="_blank">
+            https://beacons.ai/ketohealthy
+        </a>
+    </div>
+    
+    <div class="no-print" style="text-align: center; margin-top: 30px; padding: 20px; background-color: #f0f0f0; border-radius: 5px;">
+        <h3 style="color: #2E7D32;">Ready to Print Your Friendly Agreement</h3>
+        <p>1. Fill in all fields above</p>
+        <p>2. Click "Calculate My Payments" to see your payment plan</p>
+        <p>3. Press <strong>Ctrl+P</strong> (Windows) or <strong>Cmd+P</strong> (Mac)</p>
+        <p>4. Select "Save as PDF" and save to your computer</p>
+        <p>5. Print two copies - one for each friend to sign!</p>
+        <button onclick="window.print()" style="padding: 12px 25px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14pt; margin-top: 10px;">
+            Print or Save as PDF
+        </button>
+        <p style="margin-top: 15px; font-size: 14px; color: #666;">
+            <strong>Tip:</strong> Sign both copies, keep one each, and maybe grab coffee while you're at it! ☕
+        </p>
+    </div>
+    
+    <script>
+        // Set current date
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('currentDate').textContent = now.toLocaleDateString('en-US', options);
+        document.getElementById('genDate').textContent = now.toLocaleDateString('en-US', options);
+        
+        // Set default start date to today
+        const today = new Date();
+        const formattedDate = today.toISOString().split('T')[0];
+        document.getElementById('startDate').value = formattedDate;
+        
+        // Loan calculation function
+        function calculateLoan() {
+            const amount = parseFloat(document.getElementById('loanAmount').value);
+            const months = parseInt(document.getElementById('loanMonths').value);
+            const startDate = new Date(document.getElementById('startDate').value);
+            
+            if (!amount || amount <= 0 || !months || months <= 0) {
+                alert("Please enter valid loan amount and term.");
+                return;
+            }
+            
+            // Update names in signature section
+            const lenderName = document.getElementById('lenderName').value || "___________________";
+            const borrowerName = document.getElementById('borrowerName').value || "___________________";
+            document.getElementById('lenderNameDisplay').textContent = lenderName;
+            document.getElementById('borrowerNameDisplay').textContent = borrowerName;
+            
+            // Calculate monthly payment (simple interest amortization)
+            const annualRate = 0.05; // 5%
+            const monthlyRate = annualRate / 12;
+            
+            // Monthly payment formula: P * (r(1+r)^n) / ((1+r)^n - 1)
+            const monthlyPayment = amount * (monthlyRate * Math.pow(1 + monthlyRate, months)) / 
+                                  (Math.pow(1 + monthlyRate, months) - 1);
+            
+            const totalPaid = monthlyPayment * months;
+            const totalCost = totalPaid - amount;
+            
+            // Calculate final payment date
+            const finalDate = new Date(startDate);
+            finalDate.setMonth(finalDate.getMonth() + months);
+            
+            // Update display
+            document.getElementById('monthlyPayment').textContent = '$' + monthlyPayment.toFixed(2);
+            document.getElementById('totalPaid').textContent = '$' + totalPaid.toFixed(2);
+            document.getElementById('totalCost').textContent = '$' + totalCost.toFixed(2);
+            document.getElementById('finalDate').textContent = finalDate.toLocaleDateString('en-US', options);
+            
+            // Show results
+            document.getElementById('calculationResults').style.display = 'block';
+            
+            // Generate payment schedule
+            generatePaymentSchedule(amount, monthlyPayment, monthlyRate, months, startDate);
+            
+            // Add signature lines dynamically
+            addSignatureLines();
+        }
+        
+        // Generate payment schedule
+        function generatePaymentSchedule(principal, monthlyPayment, monthlyRate, months, startDate) {
+            const scheduleBody = document.getElementById('scheduleBody');
+            scheduleBody.innerHTML = '';
+            
+            let balance = principal;
+            let currentDate = new Date(startDate);
+            
+            // Show first 6 months or all months if less than 6
+            const displayMonths = Math.min(6, months);
+            
+            for (let i = 1; i <= displayMonths; i++) {
+                // Calculate interest for this period
+                const interest = balance * monthlyRate;
+                const principalPaid = monthlyPayment - interest;
+                balance -= principalPaid;
+                
+                // Format date
+                const paymentDate = new Date(currentDate);
+                paymentDate.setMonth(paymentDate.getMonth() + i - 1);
+                const dateStr = paymentDate.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric' 
+                });
+                
+                // Add row
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${i}</td>
+                    <td>${dateStr}</td>
+                    <td>$${monthlyPayment.toFixed(2)}</td>
+                    <td>$${Math.max(0, balance).toFixed(2)}</td>
+                `;
+                scheduleBody.appendChild(row);
+            }
+            
+            // If there are more than 6 months, add a summary row
+            if (months > 6) {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>...</td>
+                    <td>...</td>
+                    <td>...</td>
+                    <td>...</td>
+                `;
+                scheduleBody.appendChild(row);
+                
+                // Add final payment row
+                const finalRow = document.createElement('tr');
+                const finalDate = new Date(startDate);
+                finalDate.setMonth(finalDate.getMonth() + months - 1);
+                const finalDateStr = finalDate.toLocaleDateString('en-US', { 
+                    month: 'short', 
+                    day: 'numeric', 
+                    year: 'numeric' 
+                });
+                
+                finalRow.innerHTML = `
+                    <td>${months}</td>
+                    <td>${finalDateStr}</td>
+                    <td>$${monthlyPayment.toFixed(2)}</td>
+                    <td>$0.00</td>
+                `;
+                scheduleBody.appendChild(finalRow);
+            }
+            
+            document.getElementById('paymentSchedule').style.display = 'block';
+        }
+        
+        // Add signature lines when names are entered
+        function addSignatureLines() {
+            const lenderName = document.getElementById('lenderName').value;
+            const borrowerName = document.getElementById('borrowerName').value;
+            
+            if (lenderName && borrowerName) {
+                // Names are already displayed in the signature section
+                console.log("Names updated in signature section");
+            }
+        }
+        
+        // Auto-calculate when loan amount changes
+        document.getElementById('loanAmount').addEventListener('input', function() {
+            if (this.value && document.getElementById('loanMonths').value) {
+                setTimeout(calculateLoan, 500);
+            }
+        });
+        
+        document.getElementById('loanMonths').addEventListener('input', function() {
+            if (this.value && document.getElementById('loanAmount').value) {
+                setTimeout(calculateLoan, 500);
+            }
+        });
+        
+        // Update payment method field
+        document.getElementById('paymentMethodField').textContent = "Zelle, Venmo, cash, or check - whatever works for us";
+        
+        // Initialize with sample data (optional - remove in production)
+        window.onload = function() {
+            // Uncomment to pre-fill with sample data for testing
+            /*
+            document.getElementById('lenderName').value = "Alex Johnson";
+            document.getElementById('borrowerName').value = "Jamie Smith";
+            document.getElementById('loanPurpose').value = "Home renovation project";
+            document.getElementById('loanAmount').value = "5000";
+            document.getElementById('loanMonths').value = "12";
+            calculateLoan();
+            */
+        };
+    </script>
+</body>
+</html>
